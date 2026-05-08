@@ -10,236 +10,153 @@
         return;
     }
     int itemCount = cartItemCount == null ? 0 : cartItemCount;
+    
+    // Images réelles pour les produits
+    String[] productImages = {
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop",
+        "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=300&h=300&fit=crop",
+        "https://images.unsplash.com/photo-1487215078519-e21cc028cb29?w=300&h=300&fit=crop",
+        "https://images.unsplash.com/photo-1542296332-2e4473517c6d?w=300&h=300&fit=crop",
+        "https://images.unsplash.com/photo-1511707267537-b85faf00021e?w=300&h=300&fit=crop",
+        "https://images.unsplash.com/photo-1528980411436-85e4e8f1d4f2?w=300&h=300&fit=crop"
+    };
 %>
 <!DOCTYPE html>
 <html lang="en">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Mini Shop</title>
-        <style>
-            :root {
-                color-scheme: light;
-                --bg: #f2efe7;
-                --surface: #fffdf8;
-                --card: #ffffff;
-                --text: #1f2933;
-                --muted: #52606d;
-                --brand: #0f766e;
-                --brand-dark: #134e4a;
-                --line: #d9e2ec;
-                --accent: #f59e0b;
-            }
-
-            * {
-                box-sizing: border-box;
-            }
-
-            body {
-                margin: 0;
-                font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-                color: var(--text);
-                background:
-                    radial-gradient(circle at top left, rgba(245, 158, 11, 0.18), transparent 24rem),
-                    linear-gradient(180deg, #fcfaf5 0%, var(--bg) 100%);
-            }
-
-            a {
-                color: inherit;
-            }
-
-            .page {
-                max-width: 1120px;
-                margin: 0 auto;
-                padding: 2rem 1.25rem 3rem;
-            }
-
-            .hero {
-                display: flex;
-                justify-content: space-between;
-                gap: 1.5rem;
-                align-items: flex-start;
-                padding: 2rem;
-                background: rgba(255, 253, 248, 0.88);
-                border: 1px solid rgba(15, 118, 110, 0.12);
-                border-radius: 28px;
-                box-shadow: 0 24px 60px rgba(31, 41, 51, 0.08);
-                backdrop-filter: blur(8px);
-            }
-
-            .hero h1 {
-                margin: 0 0 0.5rem;
-                font-size: clamp(2.1rem, 4vw, 3.6rem);
-                line-height: 1.02;
-                letter-spacing: -0.04em;
-            }
-
-            .hero p {
-                margin: 0;
-                max-width: 42rem;
-                color: var(--muted);
-                font-size: 1.05rem;
-            }
-
-            .cart-link {
-                display: inline-flex;
-                align-items: center;
-                gap: 0.5rem;
-                padding: 0.85rem 1.15rem;
-                border-radius: 999px;
-                background: var(--brand-dark);
-                color: #ffffff;
-                text-decoration: none;
-                font-weight: 600;
-                white-space: nowrap;
-            }
-
-            .cart-link span {
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                min-width: 1.75rem;
-                height: 1.75rem;
-                padding: 0 0.45rem;
-                border-radius: 999px;
-                background: rgba(255, 255, 255, 0.18);
-            }
-
-            .grid {
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-                gap: 1.25rem;
-                margin-top: 2rem;
-            }
-
-            .product-card {
-                display: grid;
-                gap: 1rem;
-                padding: 1.25rem;
-                background: var(--card);
-                border: 1px solid rgba(15, 118, 110, 0.1);
-                border-radius: 22px;
-                box-shadow: 0 18px 45px rgba(31, 41, 51, 0.06);
-            }
-
-            .product-card small {
-                color: var(--brand);
-                font-weight: 700;
-                text-transform: uppercase;
-                letter-spacing: 0.08em;
-            }
-
-            .product-card h2 {
-                margin: 0;
-                font-size: 1.35rem;
-            }
-
-            .product-card p {
-                margin: 0;
-                color: var(--muted);
-                min-height: 3.5rem;
-            }
-
-            .product-footer {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 0.75rem;
-            }
-
-            .price {
-                font-size: 1.4rem;
-                font-weight: 700;
-            }
-
-            .product-card form {
-                display: flex;
-                gap: 0.75rem;
-                align-items: center;
-            }
-
-            input[type="number"] {
-                width: 4.5rem;
-                padding: 0.7rem;
-                border: 1px solid var(--line);
-                border-radius: 12px;
-                background: #fff;
-            }
-
-            button {
-                border: none;
-                border-radius: 12px;
-                background: var(--brand);
-                color: #fff;
-                padding: 0.75rem 1rem;
-                font-weight: 700;
-                cursor: pointer;
-            }
-
-            button:hover {
-                background: #115e59;
-            }
-
-            @media (max-width: 720px) {
-                .hero {
-                    flex-direction: column;
-                }
-
-                .product-footer,
-                .product-card form {
-                    align-items: stretch;
-                    flex-direction: column;
-                }
-
-                input[type="number"],
-                button {
-                    width: 100%;
-                }
-            }
-        </style>
+        <title>TECHNO - Modern Shop</title>
+        <link rel="stylesheet" href="<%= contextPath %>/styles.css">
     </head>
     <body>
-        <main class="page">
-            <section class="hero">
-                <div>
-                    <h1>Mini Shop</h1>
-                    <p>
-                        A compact Jakarta EE storefront with servlet controllers, a session cart,
-                        and a simple checkout flow built on the structure you requested.
-                    </p>
+        <!-- Header -->
+        <header>
+            <div class="header-top">Free shipping for all order over $100</div>
+            <nav>
+                <a href="<%= contextPath %>/" class="logo">TECHNO</a>
+                <ul class="nav-links">
+                    <li><a href="<%= contextPath %>/">Home</a></li>
+                    <li><a href="<%= contextPath %>/products">Shop Now</a></li>
+                    <li><a href="<%= contextPath %>/orders">Orders</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="nav-right">
+                    <span class="search-icon">🔍</span>
+                    <a href="<%= contextPath %>/cart" class="cart-badge">
+                        <span class="cart-icon">🛒</span>
+                        <% if (itemCount > 0) { %>
+                            <span class="cart-count"><%= itemCount %></span>
+                        <% } %>
+                    </a>
                 </div>
-                <a class="cart-link" href="<%= contextPath %>/cart">
-                    View Cart
-                    <span><%= itemCount %></span>
-                </a>
-            </section>
+            </nav>
+        </header>
 
-            <p style="margin: 1rem 0 0;">
-                <a href="<%= contextPath %>/orders" style="font-weight: 700; text-decoration: none; color: var(--brand-dark);">
-                    View Saved Orders
-                </a>
-            </p>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>EARPHONE BUNDLE</h1>
+                <p>iPhone, Earphone, Macbook, Mac & Speaker Available</p>
+                <a href="<%= contextPath %>/products" class="btn btn-primary">Shop Now</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop" alt="Earphone Bundle" style="max-width: 100%; height: auto;">
+            </div>
+        </section>
 
-            <section class="grid">
-                <% for (Product product : products) { %>
-                <article class="product-card">
-                    <div>
-                        <small><%= product.getCategory() %></small>
-                        <h2><%= product.getName() %></h2>
+        <!-- Best Seller Section -->
+        <div class="products-section">
+            <h2 class="section-title">BEST SELLER</h2>
+            <div class="products-grid">
+                <% 
+                    int count = 0;
+                    for (Product product : products) { 
+                        if (count >= 4) break;
+                        count++;
+                %>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="<%= productImages[count % productImages.length] %>" alt="<%= product.getName() %>" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="sale-badge">Sale</div>
                     </div>
-                    <p><%= product.getDescription() %></p>
-                    <div class="product-footer">
-                        <span class="price">$<%= product.getPrice() %></span>
-                        <form action="<%= contextPath %>/cart" method="post">
-                            <input type="hidden" name="action" value="add">
-                            <input type="hidden" name="productId" value="<%= product.getId() %>">
-                            <input type="number" name="quantity" min="1" value="1">
-                            <button type="submit">Add to Cart</button>
-                        </form>
+                    <div class="product-info">
+                        <div class="product-category"><%= product.getCategory() %></div>
+                        <h3 class="product-name"><%= product.getName() %></h3>
+                        <div class="product-price">
+                            <span class="price-original">$299.00</span>
+                            <span class="price-current">$<%= product.getPrice() %></span>
+                        </div>
+                        <div class="product-actions">
+                            <form action="<%= contextPath %>/cart" method="post" style="flex: 1; display: flex; gap: 0.5rem;">
+                                <input type="hidden" name="action" value="add">
+                                <input type="hidden" name="productId" value="<%= product.getId() %>">
+                                <input type="number" name="quantity" min="1" value="1" style="width: 60px; padding: 0.5rem; border: 1px solid #e5e7eb; border-radius: 0.375rem;">
+                                <button type="submit" class="btn-add-cart" style="flex: 1; padding: 0.75rem 1rem;">Add to Cart</button>
+                            </form>
+                        </div>
                     </div>
-                </article>
+                </div>
                 <% } %>
-            </section>
-        </main>
+            </div>
+        </div>
+
+        <!-- Shop by Category Section -->
+        <div class="categories-section">
+            <h2 class="section-title">SHOP BY CATEGORY</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop" alt="Headphone">
+                    <div class="category-label">Headphone</div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=400&h=300&fit=crop" alt="Earbuds">
+                    <div class="category-label">Earbuds</div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=300&fit=crop" alt="Macbook">
+                    <div class="category-label">Macbook</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Featured Products Section -->
+        <div class="products-section">
+            <h2 class="section-title">FEATURED PRODUCT</h2>
+            <div class="products-grid">
+                <% 
+                    count = 0;
+                    for (Product product : products) { 
+                        if (count >= 4) break;
+                        count++;
+                %>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="<%= productImages[(count + 2) % productImages.length] %>" alt="<%= product.getName() %>" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category"><%= product.getCategory() %></div>
+                        <h3 class="product-name"><%= product.getName() %></h3>
+                        <div class="product-price">
+                            <span class="price-current">$<%= product.getPrice() %></span>
+                        </div>
+                        <div class="product-actions">
+                            <form action="<%= contextPath %>/cart" method="post" style="flex: 1; display: flex; gap: 0.5rem;">
+                                <input type="hidden" name="action" value="add">
+                                <input type="hidden" name="productId" value="<%= product.getId() %>">
+                                <input type="number" name="quantity" min="1" value="1" style="width: 60px; padding: 0.5rem; border: 1px solid #e5e7eb; border-radius: 0.375rem;">
+                                <button type="submit" class="btn-add-cart" style="flex: 1; padding: 0.75rem 1rem;">Add to Cart</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <% } %>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer style="background: #000; color: #fff; padding: 3rem 1.25rem; text-align: center; margin-top: 3rem;">
+            <p>&copy; 2026 TECHNO Shop. All rights reserved.</p>
+        </footer>
     </body>
 </html>
